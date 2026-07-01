@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Outlet, NavLink, Link, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { Toaster } from 'sonner';
-import { LogOut, Menu, X, LayoutDashboard, Users, Package, FileText, Box, Wallet, Store, ChevronDown, ChevronRight, Activity, ShoppingCart, TrendingUp } from 'lucide-react';
+import { LogOut, Menu, X, LayoutDashboard, Users, Package, Box, Wallet, Store, ChevronDown, ShoppingCart, TrendingUp } from 'lucide-react';
 
 function NavGroup({ title, icon, children, isOpenByDefault = false }: { title: string, icon: React.ReactNode, children: React.ReactNode, isOpenByDefault?: boolean }) {
   const [isOpen, setIsOpen] = useState(isOpenByDefault);

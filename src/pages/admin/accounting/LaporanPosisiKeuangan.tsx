@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
-import { Download, Printer, Filter, CalendarDays, ChevronDown, ChevronRight, FileSpreadsheet } from 'lucide-react';
+import { Printer, Filter, CalendarDays, ChevronRight, FileSpreadsheet } from 'lucide-react';
 import { exportNeracaKomparatif } from '../../../lib/ExcelReportGenerator';
 
 export default function LaporanPosisiKeuangan() {

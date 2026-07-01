@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
-import { Printer, Filter } from 'lucide-react';
+import { Printer } from 'lucide-react';
 
 export default function LampiranLaporan() {
   const [loading, setLoading] = useState(false);

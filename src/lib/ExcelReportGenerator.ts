@@ -37,10 +37,10 @@ export const exportLabaRugiKomparatif = (
   const prevBeban = getDivisionSums('beban', true);
 
   const headerRow1 = ['KETERANGAN'];
-  const headerRow2 = [null];
+  const headerRow2 = [''];
 
   DIVISIONS.forEach(div => {
-    headerRow1.push(div.name, null);
+    headerRow1.push(div.name, '');
     headerRow2.push(`TH. ${prevYear}`, `TH. ${currentYear}`);
   });
 
@@ -68,7 +68,7 @@ export const exportLabaRugiKomparatif = (
     wsData.push(row);
   });
 
-  const totalPendapatanRow = ['Total Penjualan'];
+  const totalPendapatanRow: (string | number)[] = ['Total Penjualan'];
   DIVISIONS.forEach(div => {
     totalPendapatanRow.push(prevPend[div.id], curPend[div.id]);
   });
@@ -83,13 +83,13 @@ export const exportLabaRugiKomparatif = (
     wsData.push(row);
   });
 
-  const totalHppRow = ['Jumlah Harga Pokok Barang Yang Terjual'];
+  const totalHppRow: (string | number)[] = ['Jumlah Harga Pokok Barang Yang Terjual'];
   DIVISIONS.forEach(div => {
     totalHppRow.push(prevHpp[div.id], curHpp[div.id]);
   });
   wsData.push(totalHppRow, []);
 
-  const labaKotorRow = ['LABA KOTOR ( Gross Profit )'];
+  const labaKotorRow: (string | number)[] = ['LABA KOTOR ( Gross Profit )'];
   DIVISIONS.forEach(div => {
     labaKotorRow.push(prevPend[div.id] - prevHpp[div.id], curPend[div.id] - curHpp[div.id]);
   });
@@ -104,22 +104,22 @@ export const exportLabaRugiKomparatif = (
     wsData.push(row);
   });
 
-  const totalBebanRow = ['Jumlah Beban Operasional'];
+  const totalBebanRow: (string | number)[] = ['Jumlah Beban Operasional'];
   DIVISIONS.forEach(div => {
     totalBebanRow.push(prevBeban[div.id], curBeban[div.id]);
   });
   wsData.push(totalBebanRow, []);
 
-  const labaOpsRow = ['LABA OPERASIONAL ( OPERATING PROFIT )'];
+  const labaOpsRow: (string | number)[] = ['LABA OPERASIONAL ( OPERATING PROFIT )'];
   DIVISIONS.forEach(div => {
     labaOpsRow.push(prevPend[div.id] - prevHpp[div.id] - prevBeban[div.id], curPend[div.id] - curHpp[div.id] - curBeban[div.id]);
   });
   wsData.push(labaOpsRow, []);
 
   wsData.push(['4. PENDAPATAN / BIAYA LAIN-LAIN']);
-  const emptyRow1 = ['Biaya Lain-lain ( Other Expenses )'];
-  const emptyRow2 = ['Pendapatan Lain-lain ( Other Income )'];
-  const emptyRow3 = ['Infaq Keuntungan Penjualan Sapi Qurban'];
+  const emptyRow1: (string | number)[] = ['Biaya Lain-lain ( Other Expenses )'];
+  const emptyRow2: (string | number)[] = ['Pendapatan Lain-lain ( Other Income )'];
+  const emptyRow3: (string | number)[] = ['Infaq Keuntungan Penjualan Sapi Qurban'];
   DIVISIONS.forEach(() => {
     emptyRow1.push(0, 0);
     emptyRow2.push(0, 0);
@@ -127,7 +127,7 @@ export const exportLabaRugiKomparatif = (
   });
   wsData.push(emptyRow1, emptyRow2, emptyRow3, []);
 
-  const shuBersihRow = ['LABA HASIL USAHA SEBELUM PAJAK ( SHU BEFORE TAX )'];
+  const shuBersihRow: (string | number)[] = ['LABA HASIL USAHA SEBELUM PAJAK ( SHU BEFORE TAX )'];
   DIVISIONS.forEach(div => {
     shuBersihRow.push(prevPend[div.id] - prevHpp[div.id] - prevBeban[div.id], curPend[div.id] - curHpp[div.id] - curBeban[div.id]);
   });
