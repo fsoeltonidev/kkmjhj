@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  /* Harmonious Palette: Slate and Indigo/Teal accents */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  /* Very rounded, pill-like radiuses for modern aesthetic */
+  --radius: 1.25rem;
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  :root {
+    --background: oklch(0.99 0.01 220); /* slate-50 equivalent */
+    --foreground: oklch(0.2 0.02 240); /* slate-900 equivalent */
+    
+    --card: oklch(1 0 0); /* pure white */
+    --card-foreground: oklch(0.2 0.02 240);
+    
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.02 240);
+    
+    --primary: oklch(0.3 0.02 240); /* Slate-900 (like JustPropose buttons) */
+    --primary-foreground: oklch(1 0 0);
+    
+    --secondary: oklch(0.95 0.01 220); /* slate-100 */
+    --secondary-foreground: oklch(0.3 0.02 240); /* slate-800 */
+    
+    --muted: oklch(0.97 0.01 220); /* slate-50 */
+    --muted-foreground: oklch(0.5 0.02 240); /* slate-500 */
+    
+    --accent: oklch(0.95 0.01 220);
+    --accent-foreground: oklch(0.2 0.02 240);
+    
+    --destructive: oklch(0.6 0.2 20);
+    
+    --border: oklch(0.9 0.02 240); /* black/[0.06] equivalent */
+    --input: oklch(0.9 0.02 240);
+    --ring: oklch(0.2 0.02 240); /* Dark focus ring */
+
+    /* Spring Physics Easing */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    /* Noise texture for premium feel */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in srgb, var(--ring) 30%, transparent);
+    
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 10%, transparent) transparent;
+  }
+
+  /* Custom modern minimalist scrollbar for Webkit */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--foreground) 20%, transparent);
+  }
+
+  /* Sleek Select Dropdown Styling */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.2em 1.2em;
+    padding-right: 2.5rem !important;
+    border-radius: 9999px !important; /* Fully rounded inputs */
+    background-color: #fff !important;
+    border: 1px solid color-mix(in srgb, #000 6%, transparent) !important;
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  select:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 10%, transparent), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    border-color: color-mix(in srgb, var(--ring) 20%, transparent) !important;
+  }
+  
+  /* Shared input styling */
+  input, textarea {
+    border-radius: 9999px !important;
+    background-color: #fff !important;
+    border: 1px solid color-mix(in srgb, #000 6%, transparent) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 0.5rem 1.25rem !important;
+  }
+  
+  textarea {
+    border-radius: 1.25rem !important;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 10%, transparent), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    border-color: color-mix(in srgb, var(--ring) 20%, transparent) !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .btn-press {
+    transition: all 0.15s var(--ease-spring);
+  }
+  .btn-press:active {
+    transform: scale(0.97);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  }
+  
+  .shadow-hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 6px rgba(0, 0, 0, 0.02);
+  }
+}

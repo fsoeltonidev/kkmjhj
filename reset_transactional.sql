@@ -1,0 +1,3 @@
+TRUNCATE purchase_orders, purchase_order_items, sales, sale_items, sales_returns, sales_return_items, inventory_batches, stock_movements, stock_opnames, stock_opname_items, stock_adjustments, journal_entries, journal_lines, kasir_shifts, vouchers, discounts, online_orders, online_order_items, bank_reconciliations, supplier_invoices, supplier_payments CASCADE;
+
+UPDATE products SET stok_saat_ini = 0;
